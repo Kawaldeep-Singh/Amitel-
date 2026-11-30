@@ -1,26 +1,298 @@
 @import "tailwindcss";
+@config "../../tailwind.config.js";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: #f7f9fb;
+    color: #191c1e;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Material Symbols Font Rule */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-Tech Circuit & Fiber Grid Pattern */
+.clip-slant-left {
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);
+}
+@media (min-width: 1024px) {
+  .slant-reverse {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .slant-trapezoid {
+    clip-path: polygon(0 0, 100% 0, 93% 100%, 0% 100%);
+  }
+}
+.network-dots-bg {
+  background-color: #0b1528;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 40px 40px, 80px 80px;
+  background-position: 0 0, 20px 20px;
+}
+
+.bg-fiber-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.bg-fiber-grid-dark {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Fiber Packet Animation */
+@keyframes fiberFlow {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fiberFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 400;
+  }
+}
+
+.animate-fiber-flow {
+  stroke-dasharray: 25 75;
+  animation: fiberFlow 3.5s linear infinite;
+}
+
+.animate-fiber-flow-fast {
+  stroke-dasharray: 20 60;
+  animation: fiberFlow 2s linear infinite;
+}
+
+.animate-fiber-flow-reverse {
+  stroke-dasharray: 18 55;
+  animation: fiberFlowReverse 2.8s linear infinite;
+}
+
+@keyframes wifiWave {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-wifi-wave {
+  animation: wifiWave 2.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    height: 25%;
+  }
+  50% {
+    height: 95%;
+  }
+}
+
+.animate-eq-1 {
+  animation: eqBar 1.2s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eqBar 0.9s ease-in-out infinite 0.2s;
+}
+.animate-eq-3 {
+  animation: eqBar 1.4s ease-in-out infinite 0.4s;
+}
+.animate-eq-4 {
+  animation: eqBar 1.1s ease-in-out infinite 0.1s;
+}
+.animate-eq-5 {
+  animation: eqBar 1.3s ease-in-out infinite 0.3s;
+}
+
+@keyframes signalPulse {
+  0% {
+    r: 6;
+    opacity: 1;
+  }
+  100% {
+    r: 45;
+    opacity: 0;
+  }
+}
+
+.animate-signal-pulse-1 {
+  animation: signalPulse 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.animate-signal-pulse-2 {
+  animation: signalPulse 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite 0.8s;
+}
+.animate-signal-pulse-3 {
+  animation: signalPulse 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite 1.6s;
+}
+
+/* Telecom Tower Active Radio & Wi-Fi Wave Animations */
+@keyframes towerWavePulse {
+  0% {
+    r: 10px;
+    opacity: 0.95;
+    stroke-width: 3px;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    r: 85px;
+    opacity: 0;
+    stroke-width: 1px;
+  }
+}
+
+.animate-tower-wave-1 {
+  animation: towerWavePulse 2.8s cubic-bezier(0.1, 0.5, 0.2, 1) infinite;
+}
+.animate-tower-wave-2 {
+  animation: towerWavePulse 2.8s cubic-bezier(0.1, 0.5, 0.2, 1) infinite 0.7s;
+}
+.animate-tower-wave-3 {
+  animation: towerWavePulse 2.8s cubic-bezier(0.1, 0.5, 0.2, 1) infinite 1.4s;
+}
+.animate-tower-wave-4 {
+  animation: towerWavePulse 2.8s cubic-bezier(0.1, 0.5, 0.2, 1) infinite 2.1s;
+}
+
+@keyframes towerWavePulseCyan {
+  0% {
+    r: 8px;
+    opacity: 0.95;
+    stroke-width: 2.5px;
+  }
+  100% {
+    r: 65px;
+    opacity: 0;
+    stroke-width: 0.8px;
+  }
+}
+
+.animate-tower-wave-cyan-1 {
+  animation: towerWavePulseCyan 2.6s cubic-bezier(0.1, 0.5, 0.2, 1) infinite;
+}
+.animate-tower-wave-cyan-2 {
+  animation: towerWavePulseCyan 2.6s cubic-bezier(0.1, 0.5, 0.2, 1) infinite 1.3s;
+}
+
+@keyframes wifiArcEmit {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #ee1c25);
+  }
+}
+
+.animate-wifi-arc-1 {
+  animation: wifiArcEmit 1.8s ease-in-out infinite;
+}
+.animate-wifi-arc-2 {
+  animation: wifiArcEmit 1.8s ease-in-out infinite 0.3s;
+}
+.animate-wifi-arc-3 {
+  animation: wifiArcEmit 1.8s ease-in-out infinite 0.6s;
+}
+
+/* Glowing Border Effect */
+.hero-light-beam {
+  background: radial-gradient(ellipse 65% 50% at 75% 50%, rgba(37, 99, 235, 0.18), transparent 70%);
+}
+
+.fiber-glow {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7)) drop-shadow(0 0 20px rgba(37, 99, 235, 0.45));
+}
+
+.glow-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(238, 28, 37, 0.12), 0 0 0 1px rgba(238, 28, 37, 0.25);
+}
+
+/* Smooth Gradient Text */
+.gradient-text-red {
+  background: linear-gradient(135deg, #ee1c25 0%, #de0511 50%, #93000e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Live Wave Pulse Animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
 }
