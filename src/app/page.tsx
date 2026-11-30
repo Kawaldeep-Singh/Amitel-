@@ -24,11 +24,11 @@ export default function Home() {
           <TrustStrip />
           <SolutionsSection />
           <WhyChooseSection />
-          {/* <ComparisonSection />
+          <ComparisonSection />
           <BandwidthPlans />
           <HowItWorksSection />
-          <IndustriesSection />
-          <TestimonialsSection /> */}
+          {/* <IndustriesSection />
+          <TestimonialsSection />  */}
           {/* <OpticalInfrastructure /> */}
           {/* <FaqSection />
           <FeasibilityForm /> */}
