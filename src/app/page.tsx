@@ -27,11 +27,11 @@ export default function Home() {
           <ComparisonSection />
           <BandwidthPlans />
           <HowItWorksSection />
-          {/* <IndustriesSection />
-          <TestimonialsSection />  */}
-          {/* <OpticalInfrastructure /> */}
-          {/* <FaqSection />
-          <FeasibilityForm /> */}
+          <IndustriesSection />
+          <TestimonialsSection /> 
+          <OpticalInfrastructure /> 
+           <FaqSection />
+          <FeasibilityForm />
         </div>
       </main>
       <Footer />
