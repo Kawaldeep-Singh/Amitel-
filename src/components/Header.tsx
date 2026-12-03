@@ -3,14 +3,19 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 
 export default function Header() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isIllActive = pathname === "/internet-leased-line";
+  const isManagedIllActive = pathname === "/managed-internet-leased-line";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,15 +60,15 @@ export default function Header() {
         </div>
 
         {/* Center Navigation Links - High Contrast & Clearly Visible */}
-        <nav className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-[15px] font-semibold">
+        <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-4 2xl:space-x-7 text-[13.5px] xl:text-[14px] 2xl:text-[15px] font-semibold whitespace-nowrap">
           {/* Solutions with Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setSolutionsDropdownOpen(true)}
             onMouseLeave={() => setSolutionsDropdownOpen(false)}
           >
-            <a
-              href="#solutions"
+            <Link
+              href="/#solutions"
               className="flex items-center gap-1.5 py-2 group transition-colors"
             >
               <span className="text-slate-900 group-hover:text-amitel-red transition-colors">
@@ -79,7 +84,7 @@ export default function Header() {
               >
                 <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" />
               </svg>
-            </a>
+            </Link>
 
             {/* Dropdown Menu */}
             <AnimatePresence>
@@ -91,12 +96,26 @@ export default function Header() {
                   transition={{ duration: 0.16, ease: "easeOut" }}
                   className="absolute left-0 mt-1 w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 p-3.5 z-50"
                 >
-                  <a
-                    href="#solutions"
+                  <div className="px-3 pt-1 pb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Internet Leased Line Solution
+                  </div>
+
+                  <Link
+                    href="/internet-leased-line"
                     onClick={() => setSolutionsDropdownOpen(false)}
-                    className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-red-50/70 transition-all duration-200 group"
+                    className={`flex items-start gap-3.5 p-3 rounded-xl transition-all duration-200 group ${
+                      isIllActive
+                        ? "bg-red-50/90 border border-red-200/80"
+                        : "hover:bg-red-50/70"
+                    }`}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-red-100/90 text-amitel-red flex items-center justify-center flex-shrink-0 group-hover:bg-amitel-red group-hover:text-white transition-all shadow-sm">
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all shadow-sm ${
+                        isIllActive
+                          ? "bg-amitel-red text-white"
+                          : "bg-red-100/90 text-amitel-red group-hover:bg-amitel-red group-hover:text-white"
+                      }`}
+                    >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="2" x2="22" y1="12" y2="12" />
@@ -104,17 +123,62 @@ export default function Header() {
                       </svg>
                     </div>
                     <div>
-                      <span className="font-bold text-slate-900 text-sm block group-hover:text-amitel-red transition-colors">
-                        Internet Leased Line (ILL)
+                      <span
+                        className={`font-bold text-sm block transition-colors ${
+                          isIllActive
+                            ? "text-amitel-red"
+                            : "text-slate-900 group-hover:text-amitel-red"
+                        }`}
+                      >
+                        Internet Leased Line
                       </span>
                       <span className="text-slate-500 text-xs leading-relaxed block mt-0.5">
                         1:1 unconstrained symmetrical enterprise optical fiber
                       </span>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#solutions"
+                  <Link
+                    href="/managed-internet-leased-line"
+                    onClick={() => setSolutionsDropdownOpen(false)}
+                    className={`flex items-start gap-3.5 p-3 rounded-xl transition-all duration-200 group ${
+                      isManagedIllActive
+                        ? "bg-red-50/90 border border-red-200/80"
+                        : "hover:bg-red-50/70"
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all shadow-sm ${
+                        isManagedIllActive
+                          ? "bg-amitel-red text-white"
+                          : "bg-red-100/90 text-amitel-red group-hover:bg-amitel-red group-hover:text-white"
+                      }`}
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="12" rx="2" />
+                        <path d="M7 20h10M12 16v4" strokeLinecap="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span
+                        className={`font-bold text-sm block transition-colors ${
+                          isManagedIllActive
+                            ? "text-amitel-red"
+                            : "text-slate-900 group-hover:text-amitel-red"
+                        }`}
+                      >
+                        Managed Internet Leased Line
+                      </span>
+                      <span className="text-slate-500 text-xs leading-relaxed block mt-0.5">
+                        Fixed monthly fully-managed network with zero CAPEX
+                      </span>
+                    </div>
+                  </Link>
+
+                  <div className="my-1.5 border-t border-slate-100" />
+
+                  <Link
+                    href="/#solutions"
                     onClick={() => setSolutionsDropdownOpen(false)}
                     className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-red-50/70 transition-all duration-200 group"
                   >
@@ -134,10 +198,10 @@ export default function Header() {
                         High-density campus wireless &amp; zero dead zone roaming
                       </span>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#solutions"
+                  <Link
+                    href="/#solutions"
                     onClick={() => setSolutionsDropdownOpen(false)}
                     className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-red-50/70 transition-all duration-200 group"
                   >
@@ -158,10 +222,10 @@ export default function Header() {
                         Multi-branch SD-WAN routing &amp; managed switching
                       </span>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#solutions"
+                  <Link
+                    href="/#solutions"
                     onClick={() => setSolutionsDropdownOpen(false)}
                     className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-red-50/70 transition-all duration-200 group"
                   >
@@ -179,40 +243,46 @@ export default function Header() {
                         Next-Gen Firewall, DDoS defense &amp; CCTV surveillance
                       </span>
                     </div>
-                  </a>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <a
+          <Link
             className="text-slate-900 hover:text-amitel-red transition-colors py-2"
-            href="#industries"
+            href="/about-us"
+          >
+            About Us
+          </Link>
+          <Link
+            className="text-slate-900 hover:text-amitel-red transition-colors py-2"
+            href="/#industries"
           >
             Industries
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-slate-900 hover:text-amitel-red transition-colors py-2"
-            href="#why-us"
+            href="/#why-us"
           >
             Why Amitel
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-slate-900 hover:text-amitel-red transition-colors py-2"
-            href="#network"
+            href="/#network"
           >
             Infrastructure
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-slate-900 hover:text-amitel-red transition-colors py-2"
-            href="#faq"
+            href="/#faq"
           >
             Resources
-          </a>
+          </Link>
         </nav>
 
         {/* Right Actions: 24/7 SUPPORT Call Card + GET A CONSULTATION Button */}
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center space-x-4 2xl:space-x-6 shrink-0">
           {/* 24/7 Support Card (Hidden below xl to prevent mid-width overflow) */}
           <a
             className="hidden xl:flex items-center gap-3 text-slate-900 hover:text-amitel-red transition-all group"
@@ -245,7 +315,7 @@ export default function Header() {
           <Button
             variant="primary"
             href="#feasibility"
-            className="!px-6 !py-3 text-xs"
+            className="!px-4 xl:!px-5 2xl:!px-6 !py-3 text-xs whitespace-nowrap"
           >
             <span>GET A CONSULTATION</span>
             <svg
@@ -291,41 +361,71 @@ export default function Header() {
             transition={{ duration: 0.2 }}
             className="lg:hidden bg-white/98 backdrop-blur-xl border-t border-slate-100 px-6 py-5 space-y-3.5 shadow-2xl"
           >
-            <a
-              href="#solutions"
+            <Link
+              href="/#solutions"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
             >
               Solutions
-            </a>
-            <a
-              href="#industries"
+            </Link>
+            <div className="pl-3 space-y-1 border-l-2 border-slate-100">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">
+                Internet Leased Line Solution
+              </div>
+              <Link
+                href="/internet-leased-line"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-1.5 text-sm font-semibold ${
+                  isIllActive ? "text-amitel-red" : "text-slate-700 hover:text-amitel-red"
+                }`}
+              >
+                Internet Leased Line
+              </Link>
+              <Link
+                href="/managed-internet-leased-line"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-1.5 text-sm font-semibold ${
+                  isManagedIllActive ? "text-amitel-red" : "text-slate-700 hover:text-amitel-red"
+                }`}
+              >
+                Managed Internet Leased Line
+              </Link>
+            </div>
+            <Link
+              href="/about-us"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
+            >
+              About Us
+            </Link>
+            <Link
+              href="/#industries"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
             >
               Industries
-            </a>
-            <a
-              href="#why-us"
+            </Link>
+            <Link
+              href="/#why-us"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
             >
               Why Amitel
-            </a>
-            <a
-              href="#network"
+            </Link>
+            <Link
+              href="/#network"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
             >
               Infrastructure
-            </a>
-            <a
-              href="#faq"
+            </Link>
+            <Link
+              href="/#faq"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-slate-900 font-bold hover:text-amitel-red text-base"
             >
               Resources
-            </a>
+            </Link>
             <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
               <a
                 href="tel:+917678209090"

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "@/components/ui/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -14,6 +15,45 @@ const SERVICES = [
   "Security Solution",
 ];
 
+const SERVICE_ALIASES: Record<string, string> = {
+  ill: "Internet Leased Line",
+  "internet-leased-line": "Internet Leased Line",
+  "managed-ill": "Managed ILL",
+  "managed-internet-leased-line": "Managed ILL",
+  wifi: "Managed Office Wi-Fi",
+  "managed-office-wifi": "Managed Office Wi-Fi",
+  network: "Office Network Solution",
+  "office-network-solution": "Office Network Solution",
+  security: "Security Solution",
+  "security-solution": "Security Solution",
+};
+
+function resolveServiceValue(input?: string | null): string | undefined {
+  if (!input) return undefined;
+  const normalized = input.trim().toLowerCase();
+  if (SERVICE_ALIASES[normalized]) {
+    return SERVICE_ALIASES[normalized];
+  }
+  return SERVICES.find((s) => s.toLowerCase() === normalized);
+}
+
+function formatPlanLabel(planParam?: string | null): string {
+  if (!planParam) return "";
+  const cleaned = planParam.trim();
+  const map: Record<string, string> = {
+    "10-mbps": "10 Mbps",
+    "50-mbps": "50 Mbps",
+    "100-mbps": "100 Mbps",
+    "200-mbps": "200 Mbps",
+    "1-gbps": "1 Gbps",
+  };
+  return map[cleaned.toLowerCase()] || cleaned;
+}
+
+export interface FeasibilityFormProps {
+  defaultService?: string;
+}
+
 const CITIES = ["Delhi", "Noida", "Greater Noida", "Gurugram", "Other"];
 
 interface FormErrors {
@@ -24,15 +64,65 @@ interface FormErrors {
   service?: string;
 }
 
-export default function FeasibilityForm() {
-  const [formData, setFormData] = useState({
+function FeasibilityFormWithSearchParams({ defaultService }: FeasibilityFormProps) {
+  const searchParams = useSearchParams();
+  const queryService = searchParams.get("service");
+  const queryPlan = searchParams.get("plan");
+  return (
+    <FeasibilityFormCore
+      defaultService={defaultService}
+      queryService={queryService}
+      queryPlan={queryPlan}
+    />
+  );
+}
+
+export default function FeasibilityForm({ defaultService }: FeasibilityFormProps) {
+  return (
+    <Suspense fallback={<FeasibilityFormCore defaultService={defaultService} />}>
+      <FeasibilityFormWithSearchParams defaultService={defaultService} />
+    </Suspense>
+  );
+}
+
+function FeasibilityFormCore({
+  defaultService,
+  queryService,
+  queryPlan,
+}: FeasibilityFormProps & { queryService?: string | null; queryPlan?: string | null }) {
+  const queryKey = `${queryService ?? ""}|${queryPlan ?? ""}`;
+  const resolvedDefault =
+    resolveServiceValue(queryService) ||
+    resolveServiceValue(defaultService) ||
+    "Internet Leased Line";
+  const resolvedPlan = formatPlanLabel(queryPlan);
+
+  const [overrideState, setOverrideState] = useState<{
+    key: string;
+    service?: string;
+    clearPlan?: boolean;
+  }>({ key: queryKey });
+
+  const [fields, setFields] = useState({
     name: "",
     mobile: "",
     company: "",
     email: "",
-    service: "Internet Leased Line",
     city: "",
   });
+
+  const activeService =
+    overrideState.key === queryKey && overrideState.service
+      ? overrideState.service
+      : resolvedDefault;
+
+  const activePlan =
+    overrideState.key === queryKey && overrideState.clearPlan ? "" : resolvedPlan;
+
+  const formData = {
+    ...fields,
+    service: activeService,
+  };
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
@@ -77,7 +167,15 @@ export default function FeasibilityForm() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === "service") {
+      setOverrideState((prev) => ({
+        key: queryKey,
+        service: value,
+        clearPlan: prev.key === queryKey ? prev.clearPlan : false,
+      }));
+    } else {
+      setFields((prev) => ({ ...prev, [name]: value }));
+    }
 
     // Clear inline error on change
     if (errors[name as keyof FormErrors]) {
@@ -104,6 +202,7 @@ export default function FeasibilityForm() {
           company: formData.company,
           email: formData.email,
           service: formData.service,
+          bandwidth: activePlan || undefined,
           city: formData.city || "Delhi-NCR",
         }),
       });
@@ -122,14 +221,14 @@ export default function FeasibilityForm() {
   };
 
   const resetForm = () => {
-    setFormData({
+    setFields({
       name: "",
       mobile: "",
       company: "",
       email: "",
-      service: "Internet Leased Line",
       city: "",
     });
+    setOverrideState({ key: queryKey });
     setErrors({});
     setSubmitted(false);
   };
@@ -324,6 +423,11 @@ export default function FeasibilityForm() {
                       <p className="text-xs text-slate-500 font-normal mt-0.5">
                         Fill in your business details for an instant route and pricing quote.
                       </p>
+                      {activePlan && (
+                        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-amitel-red">
+                          <span>Selected plan: {activePlan}</span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-4">

@@ -187,36 +187,36 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Column 2: Services (lg:col-span-3) */}
+            {/* Column 2: Internet Leased Line Solution (lg:col-span-3) */}
             <div className="lg:col-span-3">
               <h4 className="text-white font-semibold text-sm mb-4">
-                Services
+                Internet Leased Line Solution
               </h4>
               <ul className="space-y-2.5 text-sm text-slate-400">
                 <li>
-                  <a href="#solutions" className="hover:text-white transition-colors">
+                  <Link href="/internet-leased-line" className="hover:text-white transition-colors">
                     Internet Leased Line
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#solutions" className="hover:text-white transition-colors">
+                  <Link href="/managed-internet-leased-line" className="hover:text-white transition-colors">
                     Managed Internet Leased Line
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#solutions" className="hover:text-white transition-colors">
+                  <Link href="/#solutions" className="hover:text-white transition-colors">
                     Managed Office Wi-Fi
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#solutions" className="hover:text-white transition-colors">
+                  <Link href="/#solutions" className="hover:text-white transition-colors">
                     Office Network Solutions
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#solutions" className="hover:text-white transition-colors">
+                  <Link href="/#solutions" className="hover:text-white transition-colors">
                     Security &amp; Firewall Solutions
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -228,9 +228,9 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2.5 text-sm text-slate-400">
                 <li>
-                  <a href="#why-us" className="hover:text-white transition-colors">
+                  <Link href="/about-us" className="hover:text-white transition-colors">
                     About Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="#feasibility" className="hover:text-white transition-colors">
@@ -238,14 +238,14 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#comparison" className="hover:text-white transition-colors">
+                  <Link href="/#comparison" className="hover:text-white transition-colors">
                     SLA Commitment
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-white transition-colors">
+                  <Link href="/#faq" className="hover:text-white transition-colors">
                     FAQs
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="#feasibility" className="hover:text-white transition-colors">
@@ -308,11 +308,11 @@ export default function Footer() {
           <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>© {currentYear} Amitel. All rights reserved. DoT Category-A ISP Licensed.</p>
             <div className="flex items-center space-x-6 text-[11px]">
-              <a href="#faq" className="hover:text-slate-300 transition-colors">Privacy Policy</a>
+              <Link href="/#faq" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
               <span>•</span>
-              <a href="#faq" className="hover:text-slate-300 transition-colors">Terms of Service</a>
+              <Link href="/#faq" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
               <span>•</span>
-              <a href="#comparison" className="hover:text-slate-300 transition-colors">SLA Commitment</a>
+              <Link href="/#comparison" className="hover:text-slate-300 transition-colors">SLA Commitment</Link>
             </div>
           </div>
         </Container>
